@@ -1,0 +1,33 @@
+That confirms you need to add an SSH key to GitHub.
+
+Run these commands in Git Bash:
+
+```bash
+ssh-keygen -t ed25519 -C "your-github-email@example.com"
+```
+
+Press Enter for the default file location. You can press Enter again for no passphrase, or choose one.
+
+Then start the SSH agent and add your new key:
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+
+Copy the public key:
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+Add the copied text at [GitHub SSH keys](https://github.com/settings/keys) → **New SSH key**.
+
+Finally test and clone again:
+
+```bash
+ssh -T git@github.com
+git clone git@github.com:papulsingh555/workmonday.git
+```
+
+If the test works but cloning still fails, the repository is private and your GitHub account needs access.
